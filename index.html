@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QR Studio</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <div class="intro">
+          <p class="eyebrow">QR Studio</p>
+          <h1 id="app-title">Create a styled QR code</h1>
+        </div>
+
+        <div class="layout">
+          <form class="controls" id="qr-form">
+            <label class="field field-wide" for="url-input">
+              <span>URL</span>
+              <input id="url-input" name="url" type="url" value="https://example.com" placeholder="https://example.com" autocomplete="url">
+            </label>
+
+            <fieldset>
+              <legend>Presets</legend>
+              <div class="preset-grid" role="group" aria-label="Style presets">
+                <button class="preset is-active" type="button" data-preset="classic">Classic</button>
+                <button class="preset" type="button" data-preset="midnight">Midnight</button>
+                <button class="preset" type="button" data-preset="citrus">Citrus</button>
+                <button class="preset" type="button" data-preset="mono">Mono</button>
+              </div>
+            </fieldset>
+
+            <div class="control-grid">
+              <label class="field" for="dot-style">
+                <span>Dots</span>
+                <select id="dot-style" name="dotStyle">
+                  <option value="square">Square</option>
+                  <option value="dots">Dots</option>
+                  <option value="rounded">Rounded</option>
+                  <option value="extra-rounded">Soft</option>
+                  <option value="classy">Classy</option>
+                  <option value="classy-rounded">Classy round</option>
+                </select>
+              </label>
+
+              <label class="field" for="corner-style">
+                <span>Corners</span>
+                <select id="corner-style" name="cornerStyle">
+                  <option value="square">Square</option>
+                  <option value="dot">Dot</option>
+                  <option value="extra-rounded">Soft</option>
+                </select>
+              </label>
+
+              <label class="field" for="error-level">
+                <span>Recovery</span>
+                <select id="error-level" name="errorLevel">
+                  <option value="M">Standard</option>
+                  <option value="Q">High</option>
+                  <option value="H">Maximum</option>
+                  <option value="L">Compact</option>
+                </select>
+              </label>
+
+              <label class="field" for="size-input">
+                <span>Size</span>
+                <input id="size-input" name="size" type="range" min="180" max="520" step="20" value="320">
+              </label>
+
+              <label class="field" for="margin-input">
+                <span>Margin</span>
+                <input id="margin-input" name="margin" type="range" min="0" max="28" step="2" value="10">
+              </label>
+
+              <label class="field swatch-field" for="dot-color">
+                <span>Dot color</span>
+                <input id="dot-color" name="dotColor" type="color" value="#132238">
+              </label>
+
+              <label class="field swatch-field" for="corner-color">
+                <span>Corner color</span>
+                <input id="corner-color" name="cornerColor" type="color" value="#132238">
+              </label>
+
+              <label class="field swatch-field" for="bg-color">
+                <span>Background</span>
+                <input id="bg-color" name="bgColor" type="color" value="#ffffff">
+              </label>
+            </div>
+
+            <div class="actions">
+              <button class="button primary" type="button" id="download-png">Download PNG</button>
+              <button class="button" type="button" id="download-svg">Download SVG</button>
+            </div>
+
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+          </form>
+
+          <aside class="preview-panel" aria-label="QR code preview">
+            <div class="preview-toolbar">
+              <span id="size-readout">320 px</span>
+              <span id="margin-readout">10 margin</span>
+            </div>
+            <div class="qr-stage">
+              <div id="qr-code" class="qr-code" aria-label="Generated QR code"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
